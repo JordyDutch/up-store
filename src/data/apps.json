@@ -795,5 +795,17 @@
   "description": "Find the picture hidden in a number, mint it on LUKSO, and refine it from your Universal Profile. Each BurntPix is a generative portrait you can keep improving.",
   "tags": ["BurntPix", "Generative art", "Mint", "Refine", "LUKSO", "LSP8"],
   "addedAt": "2026-10-01"
+},
+"port66": {
+  "name": "Port66: Authenticated Luxury",
+  "url": "https://port66.xyz/",
+  "developer": "Port66",
+  "publisher": "0x28dDd11E08c4c9F1700E0FCeCAa2159BDC832339",
+  "categories": ["Marketplaces", "Fashion"],
+  "gridSize": [2, 2],
+  "screenshots": 5,
+  "description": "Buy and sell authenticated luxury, streetwear and collectibles. Pay from any chain and sellers receive exact USDC. Follow collectors, register your grails in the Global Grail Registry, and watch pieces change hands around the world.",
+  "tags": ["Luxury", "Streetwear", "Resale", "Collectibles", "Authentication", "USDC"],
+  "addedAt": "2026-12-08"
 }
 }
