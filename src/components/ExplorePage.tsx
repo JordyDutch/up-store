@@ -187,7 +187,7 @@ export default function ExplorePage({ onAppClick }: ExplorePageProps) {
       <DiscoverSection
         eyebrow="Trending"
         title="Trending now"
-        intro="What the LUKSO community opened most this week."
+        intro="What the LUKSO community opened most this month."
       >
         <TopChartsSlider
           apps={allApps}

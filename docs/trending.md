@@ -16,10 +16,10 @@ add to grid ─────────▶ useAppLaunch.addToGrid ────�
                                                     │                 │ 10-min per-ip+app cooldown
                                                     │                 ▼
                                                     │            HINCRBY app:opens <appId> 1          (all-time)
-                                                    │            HINCRBY app:opens:day:<UTC date> <appId> 1 (expires after 9 days)
+                                                    │            HINCRBY app:opens:day:<UTC date> <appId> 1 (expires after 32 days)
                                                     ▼
-Trending ◀── TopChartsSlider ◀── useTrending() ◀── GET /api/trending ──▶ HGETALL app:opens + last 7 day buckets
-   (sortByOpenCount: most-opened in the last 7 days first; ties fall back to
+Trending ◀── TopChartsSlider ◀── useTrending() ◀── GET /api/trending ──▶ HGETALL app:opens + last 30 day buckets
+   (sortByOpenCount: most-opened in the last 30 days first; ties fall back to
     all-time opens, then the per-reload shuffle order)
 ```
 
@@ -60,7 +60,7 @@ KV_REST_API_TOKEN=<token>
 
 ## Notes
 
-- Trending is a rolling window: `TRENDING_WINDOW_DAYS` (7) UTC days, today
+- Trending is a rolling window: `TRENDING_WINDOW_DAYS` (30) UTC days, today
   included, summed from per-day hashes that expire two days after leaving the
   window. `GET /api/trending` returns `{ counts, allTime, windowDays }`:
   `counts` is the window and ranks the list, `allTime` breaks ties (so right
