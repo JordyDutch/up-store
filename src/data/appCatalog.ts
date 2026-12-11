@@ -282,10 +282,13 @@ export const shuffle = <T>(items: readonly T[]): T[] => {
 // Trending section without flattening discovery for un-opened apps.
 export const sortByOpenCount = <T extends { id?: string }>(
   items: readonly T[],
-  counts: Record<string, number>
+  counts: Record<string, number>,
+  tieBreakCounts: Record<string, number> = {}
 ): T[] =>
   [...items].sort(
-    (a, b) => (counts[b.id ?? ""] ?? 0) - (counts[a.id ?? ""] ?? 0)
+    (a, b) =>
+      (counts[b.id ?? ""] ?? 0) - (counts[a.id ?? ""] ?? 0) ||
+      (tieBreakCounts[b.id ?? ""] ?? 0) - (tieBreakCounts[a.id ?? ""] ?? 0)
   );
 
 // Canonical LUKSO-relevance category order, shared by every category cloud

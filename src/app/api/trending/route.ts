@@ -1,19 +1,21 @@
 import { NextResponse } from "next/server";
 
-import { getOpenCounts } from "@/lib/openCounts";
+import { getTrendingCounts, TRENDING_WINDOW_DAYS } from "@/lib/openCounts";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Global open counts as { [appId]: count }. The client sorts Trending with
- * this. Short CDN cache (30s) keeps Redis reads cheap while staying fresh; an
- * empty map (storage not configured / no opens yet) is a valid response.
+ * Trending counts. `counts` is opens per app over the last
+ * TRENDING_WINDOW_DAYS days, which Trending ranks by; `allTime` breaks ties
+ * (and orders apps with no recent opens). Short CDN cache (30s) keeps Redis
+ * reads cheap while staying fresh; empty maps (storage not configured / no
+ * opens yet) are a valid response.
  */
 export async function GET() {
   try {
-    const counts = await getOpenCounts();
+    const { recent, allTime } = await getTrendingCounts();
     return NextResponse.json(
-      { counts },
+      { counts: recent, allTime, windowDays: TRENDING_WINDOW_DAYS },
       {
         status: 200,
         headers: {
@@ -23,6 +25,9 @@ export async function GET() {
     );
   } catch (error) {
     console.error("[trending] failed", error);
-    return NextResponse.json({ counts: {} }, { status: 200 });
+    return NextResponse.json(
+      { counts: {}, allTime: {}, windowDays: TRENDING_WINDOW_DAYS },
+      { status: 200 }
+    );
   }
 }

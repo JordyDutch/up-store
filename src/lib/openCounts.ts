@@ -20,9 +20,34 @@ import { Redis } from "@upstash/redis";
  * UPSTASH_REDIS_REST_TOKEN. Both naming schemes are accepted.
  */
 
-const OPENS_KEY = "app:opens"; // hash: field = appId, value = open count
+const OPENS_KEY = "app:opens"; // hash: field = appId, value = all-time count
+const DAILY_OPENS_PREFIX = "app:opens:day"; // hash per UTC day, same shape
 const COOLDOWN_PREFIX = "open:cooldown"; // per-ip+app dedup window
 const COOLDOWN_SECONDS = 600; // 10 minutes
+
+/** Trending ranks by opens over this many UTC days, today included. */
+export const TRENDING_WINDOW_DAYS = 7;
+// Day buckets outlive the window a little, so a late read never misses one.
+const DAILY_OPENS_TTL_SECONDS = (TRENDING_WINDOW_DAYS + 2) * 24 * 60 * 60;
+
+const dayKey = (date: Date): string =>
+  `${DAILY_OPENS_PREFIX}:${date.toISOString().slice(0, 10)}`;
+
+/** The day-bucket keys of the trending window, newest first. */
+export const trendingWindowKeys = (now: Date = new Date()): string[] =>
+  Array.from({ length: TRENDING_WINDOW_DAYS }, (_, daysAgo) =>
+    dayKey(new Date(now.getTime() - daysAgo * 24 * 60 * 60 * 1000))
+  );
+
+const toCounts = (raw: Record<string, unknown> | null): Record<string, number> => {
+  const counts: Record<string, number> = {};
+  if (!raw) return counts;
+  for (const [appId, value] of Object.entries(raw)) {
+    const n = Number(value);
+    if (Number.isFinite(n)) counts[appId] = n;
+  }
+  return counts;
+};
 
 const url =
   process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL ?? "";
@@ -57,7 +82,15 @@ export const recordOpen = async (
     // existed (i.e. still within the cooldown window) — skip the increment.
     if (!fresh) return { counted: false };
 
-    await client.hincrby(OPENS_KEY, appId, 1);
+    // All-time total plus today's bucket; the bucket expires once it has
+    // left the trending window.
+    const todayKey = dayKey(new Date());
+    await client
+      .pipeline()
+      .hincrby(OPENS_KEY, appId, 1)
+      .hincrby(todayKey, appId, 1)
+      .expire(todayKey, DAILY_OPENS_TTL_SECONDS)
+      .exec();
     return { counted: true };
   } catch (error) {
     console.error("[openCounts] recordOpen failed", error);
@@ -65,21 +98,45 @@ export const recordOpen = async (
   }
 };
 
-/** Read every app's open count as a plain map. Empty when disabled/unset. */
+/** Read every app's all-time open count as a plain map. Empty when disabled/unset. */
 export const getOpenCounts = async (): Promise<Record<string, number>> => {
   if (!client) return {};
   try {
-    const raw = await client.hgetall<Record<string, unknown>>(OPENS_KEY);
-    if (!raw) return {};
-
-    const counts: Record<string, number> = {};
-    for (const [appId, value] of Object.entries(raw)) {
-      const n = Number(value);
-      if (Number.isFinite(n)) counts[appId] = n;
-    }
-    return counts;
+    return toCounts(await client.hgetall<Record<string, unknown>>(OPENS_KEY));
   } catch (error) {
     console.error("[openCounts] getOpenCounts failed", error);
     return {};
+  }
+};
+
+/**
+ * Opens per app over the last TRENDING_WINDOW_DAYS UTC days (summed day
+ * buckets) plus the all-time totals, read in one round trip. Empty maps when
+ * disabled/unset. Opens recorded before the day buckets existed only count
+ * all-time.
+ */
+export const getTrendingCounts = async (): Promise<{
+  recent: Record<string, number>;
+  allTime: Record<string, number>;
+}> => {
+  if (!client) return { recent: {}, allTime: {} };
+  try {
+    const keys = trendingWindowKeys();
+    const pipeline = client.pipeline();
+    pipeline.hgetall(OPENS_KEY);
+    keys.forEach((key) => pipeline.hgetall(key));
+    const [allTimeRaw, ...dayRaws] =
+      await pipeline.exec<(Record<string, unknown> | null)[]>();
+
+    const recent: Record<string, number> = {};
+    for (const raw of dayRaws) {
+      for (const [appId, n] of Object.entries(toCounts(raw))) {
+        recent[appId] = (recent[appId] ?? 0) + n;
+      }
+    }
+    return { recent, allTime: toCounts(allTimeRaw) };
+  } catch (error) {
+    console.error("[openCounts] getTrendingCounts failed", error);
+    return { recent: {}, allTime: {} };
   }
 };

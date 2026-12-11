@@ -187,12 +187,13 @@ export default function ExplorePage({ onAppClick }: ExplorePageProps) {
       <DiscoverSection
         eyebrow="Trending"
         title="Trending now"
-        intro="What the LUKSO community is opening most right now."
+        intro="What the LUKSO community opened most this week."
       >
         <TopChartsSlider
           apps={allApps}
           onAppClick={onAppClick}
-          trendingCounts={trendingCounts}
+          trendingCounts={trendingCounts.recent}
+          allTimeCounts={trendingCounts.allTime}
         />
       </DiscoverSection>
 
