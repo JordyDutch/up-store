@@ -15,10 +15,12 @@ add to grid ─────────▶ useAppLaunch.addToGrid ────�
                                           POST /api/track-open  ──▶ recordOpen(appId, ip)
                                                     │                 │ 10-min per-ip+app cooldown
                                                     │                 ▼
-                                                    │            HINCRBY app:opens <appId> 1
+                                                    │            HINCRBY app:opens <appId> 1          (all-time)
+                                                    │            HINCRBY app:opens:day:<UTC date> <appId> 1 (expires after 9 days)
                                                     ▼
-Trending ◀── TopChartsSlider ◀── useTrending() ◀── GET /api/trending ──▶ HGETALL app:opens
-   (sortByOpenCount: most-opened first; ties keep the per-reload shuffle order)
+Trending ◀── TopChartsSlider ◀── useTrending() ◀── GET /api/trending ──▶ HGETALL app:opens + last 7 day buckets
+   (sortByOpenCount: most-opened in the last 7 days first; ties fall back to
+    all-time opens, then the per-reload shuffle order)
 ```
 
 - **Three tracked entry points, one call each.** Viewing an app's detail page
@@ -58,7 +60,11 @@ KV_REST_API_TOKEN=<token>
 
 ## Notes
 
-- Counts are all-time. For a rolling/decaying window, switch the hash to a
-  per-day key or a sorted set with periodic decay in `src/lib/openCounts.ts`.
+- Trending is a rolling window: `TRENDING_WINDOW_DAYS` (7) UTC days, today
+  included, summed from per-day hashes that expire two days after leaving the
+  window. `GET /api/trending` returns `{ counts, allTime, windowDays }`:
+  `counts` is the window and ranks the list, `allTime` breaks ties (so right
+  after this shipped, the order equals the old all-time order until the window
+  fills). Opens from before the day buckets existed only count all-time.
 - `GET /api/trending` is CDN-cached for 30s (`s-maxage=30, swr=60`) to keep
   Redis reads cheap; the client fetches it once per load.

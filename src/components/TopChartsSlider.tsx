@@ -23,11 +23,14 @@ interface TopChartsSliderProps {
   apps: App[];
   onAppClick: (app: App) => void;
   /**
-   * Global open counts ({ [appId]: count }). When provided, rows rank
-   * most-opened first within the active category. Empty/undefined falls back to
-   * the incoming order, so SSR/first render stays stable (see useTrending).
+   * Global open counts ({ [appId]: count }) over the recent trending window.
+   * When provided, rows rank most-opened first within the active category.
+   * Empty/undefined falls back to the incoming order, so SSR/first render
+   * stays stable (see useTrending).
    */
   trendingCounts?: Record<string, number>;
+  /** All-time open counts: break ties, e.g. between apps with no recent opens. */
+  allTimeCounts?: Record<string, number>;
 }
 
 type ChartFilter = string;
@@ -41,6 +44,7 @@ export default function TopChartsSlider({
   apps,
   onAppClick,
   trendingCounts,
+  allTimeCounts,
 }: TopChartsSliderProps) {
   const [activeFilter, setActiveFilter] = useState<ChartFilter>(ALL_FILTER_ID);
   const reduceMotion = useReducedMotion();
@@ -90,17 +94,19 @@ export default function TopChartsSlider({
     ? activeFilter
     : options[0]?.id ?? "";
 
-  // Rank most-opened first; ties keep incoming order. "All" ranks the whole
+  // Rank most-opened this week first; ties fall back to all-time opens, then
+  // the incoming order. "All" ranks the whole
   // catalog (most-trending overall), "New" shows the newest apps, otherwise
   // scope to the active category.
   const filteredApps =
     effectiveFilter === ALL_FILTER_ID
-      ? sortByOpenCount(apps, trendingCounts ?? {})
+      ? sortByOpenCount(apps, trendingCounts ?? {}, allTimeCounts ?? {})
       : effectiveFilter === NEW_FILTER_ID
         ? getNewestApps(apps)
         : sortByOpenCount(
             apps.filter((app) => app.categories.includes(effectiveFilter)),
-            trendingCounts ?? {}
+            trendingCounts ?? {},
+            allTimeCounts ?? {}
           );
   const activeLabel =
     options.find((option) => option.id === effectiveFilter)?.label ?? effectiveFilter;
