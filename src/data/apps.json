@@ -66,55 +66,6 @@
   ],
   "addedAt": "2026-06-16"
 },
-"deliquified-roasted": {
-  "name": "Roasted: Roast Profiles",
-  "url": "https://roasted-green.vercel.app/",
-  "developer": "Deliquified Labs",
-  "publisher": "0x746a88d4bc09562e3f01bf4bd0ec91233f67e0d5",
-  "categories": [
-    "Social"
-  ],
-  "gridSize": [
-    1,
-    1
-  ],
-  "screenshots": 6,
-  "featured": false,
-  "addedAt": "2026-06-16"
-},
-"aratta-labs-draco": {
-  "name": "Dracos: Swipe & Mint",
-  "url": "https://thunder-dracos.vercel.app",
-  "developer": "Aratta Labs",
-  "publisher": "0x8A985fe01eA908F5697975332260553c454f8F77",
-  "categories": [
-    "NFTs"
-  ],
-  "gridSize": [
-    1,
-    2
-  ],
-  "screenshots": 2,
-  "featured": false,
-  "addedAt": "2026-06-16"
-},
-"aratta-labs-pigmint": {
-  "name": "Pigmint: Mint Your Mood",
-  "url": "https://pigmint.vercel.app/",
-  "developer": "Aratta Labs",
-  "publisher": "0x544051588d6a0713e164196c16024fdcff877540",
-  "categories": [
-    "Social",
-    "NFTs"
-  ],
-  "gridSize": [
-    2,
-    2
-  ],
-  "screenshots": 3,
-  "featured": false,
-  "addedAt": "2026-06-16"
-},
 "deliquified-notes": {
   "name": "Notes: Take Notes Privately",
   "url": "https://mini-notes-livid.vercel.app/",
@@ -157,7 +108,7 @@
 },
 "openclaw": {
   "name": "OpenClaw: Authorize AI Agents",
-  "url": "https://openclaw.universalprofile.cloud/",
+  "url": "https://universalprofile.ai/",
   "sourceCode": "https://github.com/emmet-bot/openclaw-universalprofile-skill",
   "developer": "LUKSO Agent",
   "publisher": "0x293E96ebbf264ed7715cff2b67850517De70232a",
@@ -483,7 +434,7 @@
 },
 "common-ground": {
   "name": "Common Ground: Community Coordination",
-  "url": "https://app.cg/c/LUKSO",
+  "url": "https://cg.box/c/LUKSO",
   "sourceCode": "https://github.com/Common-Ground-DAO/commonground",
   "developer": "Common Ground",
   "publisher": "0x0aa3dfcd57fad43e4fad2577fe7dde9395a0098e",
@@ -524,28 +475,6 @@
     "Marketplace",
     "Grid",
     "Universal Page"
-  ],
-  "addedAt": "2026-06-19"
-},
-"day-glimpse": {
-  "name": "Day Glimpse: Share Grid Moments",
-  "url": "https://universaleverything.io/0xd34cd7127b5fa1522f9739a1b575f60821f5bc31",
-  "developer": "Day Glimpse",
-  "publisher": "0xd34cd7127b5fa1522f9739a1b575f60821f5bc31",
-  "categories": [
-    "Social",
-    "Community"
-  ],
-  "gridSize": [
-    1,
-    2
-  ],
-  "screenshots": 1,
-  "tags": [
-    "Day Glimpse",
-    "Grid",
-    "Moments",
-    "Mini App"
   ],
   "addedAt": "2026-06-19"
 },
@@ -748,19 +677,7 @@
   ],
   "addedAt": "2026-07-10"
 },
-  "matchpredictor": {
-  "name": "MatchPredictor",
-  "url": "https://playmatchpredictor.chainintegrate.it",
-  "developer": "ChainIntegrate",
-  "publisher": "0x4a2605796e0d91A9667d6E30365aEEC384C48c27",
-  "categories": ["Gaming", "NFTs"],
-  "gridSize": [1, 1],
-  "screenshots": 1,
-  "description": "Predict match outcomes across Serie A, Premier League, Bundesliga, La Liga, Ligue 1 and Eredivisie. Get it right and win an NFT that certifies your correct prediction, with the match details permanently recorded on-chain. Email-only access via magic link, sponsor-relay architecture — no user ever signs a transaction.",
-  "sourceCode": "https://github.com/ChainIntegrate/match-predictor-v3",
-  "addedAt": "2026-07-25"
-},
-"mycarbook": {
+  "mycarbook": {
   "name": "MyCarBook",
   "url": "https://mycarbook.chainintegrate.it",
   "developer": "ChainIntegrate",
@@ -795,5 +712,168 @@
   "description": "Find the picture hidden in a number, mint it on LUKSO, and refine it from your Universal Profile. Each BurntPix is a generative portrait you can keep improving.",
   "tags": ["BurntPix", "Generative art", "Mint", "Refine", "LUKSO", "LSP8"],
   "addedAt": "2026-10-01"
+},
+"gridlings": {
+  "name": "Gridlings: Raise and Battle",
+  "url": "https://play.gridlings.fun",
+  "developer": "Gridlings",
+  "publisher": "0x4fd64830a7b6fcf654159c4e21ac198b60556c28",
+  "categories": [
+    "Gaming",
+    "NFTs"
+  ],
+  "gridSize": [
+    1,
+    2
+  ],
+  "screenshots": 3,
+  "tags": [
+    "game",
+    "creatures",
+    "Genesis eggs",
+    "boss raid",
+    "LSP8"
+  ],
+  "featured": false,
+  "addedAt": "2026-12-11"
+},
+"gridotto": {
+  "name": "Gridotto: Onchain Lottery",
+  "url": "https://gridotto.braveuniverse.io",
+  "sourceCode": "https://github.com/BraveUniverse",
+  "developer": "Brave Universe",
+  "publisher": "0xffee65676ed3ec7637492f443dd7983649409d01",
+  "categories": [
+    "Gaming",
+    "DeFi"
+  ],
+  "gridSize": [
+    1,
+    2
+  ],
+  "screenshots": 3,
+  "tags": [
+    "lottery",
+    "draws",
+    "LYX",
+    "LSP7",
+    "LSP8"
+  ],
+  "featured": false,
+  "addedAt": "2026-12-11"
+},
+"luksopoll": {
+  "name": "LUKSOPoll: Ask, Vote, Earn",
+  "url": "https://luksopoll.vercel.app",
+  "developer": "LUKSOPoll",
+  "publisher": "0xee422ec0f937f46ab8a98ae2de984bfecfe78199",
+  "categories": [
+    "Social",
+    "Community",
+    "DAOs"
+  ],
+  "gridSize": [
+    1,
+    2
+  ],
+  "screenshots": 1,
+  "tags": [
+    "polls",
+    "voting",
+    "rewards"
+  ],
+  "featured": false,
+  "addedAt": "2026-12-11"
+},
+"inkso": {
+  "name": "Inkso: Sign Profiles",
+  "url": "https://inkso.xyz",
+  "developer": "Inkso",
+  "publisher": "0x39b14caab195bfd15ce91bdb483966249159c07d",
+  "categories": [
+    "Social",
+    "NFTs"
+  ],
+  "gridSize": [
+    1,
+    2
+  ],
+  "screenshots": 2,
+  "tags": [
+    "profile signings",
+    "endorsements",
+    "Insignias",
+    "soulbound"
+  ],
+  "featured": false,
+  "addedAt": "2026-12-11"
+},
+"p1-upturn": {
+  "name": "P1: Play Music Onchain",
+  "url": "https://p1.upturn.live",
+  "developer": "upturn",
+  "publisher": "0x1001c995e39e66908f284c7e7ec45ed3ed863afc",
+  "categories": [
+    "Music"
+  ],
+  "gridSize": [
+    1,
+    2
+  ],
+  "screenshots": 3,
+  "tags": [
+    "music player",
+    "radio",
+    "charts",
+    "upturn"
+  ],
+  "featured": false,
+  "addedAt": "2026-12-11"
+},
+"nextofus": {
+  "name": "nextofus: Profile Recovery",
+  "url": "https://nextofus.xyz",
+  "developer": "Wavedash Studio",
+  "publisher": "0xdab15e8d2b80fc13c0272f0d1397999a0d0b9d57",
+  "categories": [
+    "Security",
+    "Infrastructure"
+  ],
+  "gridSize": [
+    1,
+    2
+  ],
+  "screenshots": 3,
+  "tags": [
+    "recovery",
+    "inheritance",
+    "time lock",
+    "digital legacy"
+  ],
+  "featured": false,
+  "addedAt": "2026-12-11"
+},
+"duppelz": {
+  "name": "Duppelz: Learn the Interesting Way",
+  "url": "https://duppelz.xyz",
+  "developer": "Duppelz",
+  "publisher": "0x19147936d1edf9480294492fe481f5eb680af18a",
+  "categories": [
+    "Community"
+  ],
+  "gridSize": [
+    1,
+    2
+  ],
+  "screenshots": 2,
+  "tags": [
+    "learning",
+    "courses",
+    "lectures",
+    "education",
+    "LUKSO course"
+  ],
+  "featured": false,
+  "addedAt": "2026-12-11"
 }
 }
