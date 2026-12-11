@@ -41,6 +41,7 @@ import { useAppLaunch } from "@/hooks/useAppLaunch";
 import { GET_UNIVERSAL_PROFILE } from "@/app/components/apollo/query";
 import GridSelectionDialog from "./GridSelectionDialog";
 import BookmarkButton from "@/components/BookmarkButton";
+import { AddToHomeScreenButton } from "@/components/AddToHomeScreenButton";
 import ShareAppButton from "@/components/ShareAppButton";
 import { buildAppBookmark, buildProfileBookmark } from "@/lib/bookmarks";
 import { trackOpen } from "@/lib/trackOpen";
@@ -458,6 +459,9 @@ export default function AppDetailPage({ app, onBack }: AppDetailPageProps) {
                     bookmark={buildAppBookmark(app)}
                     className="h-12 w-full text-sm font-semibold text-brand-text sm:w-auto"
                   />
+
+                  {/* Only inside the UP! app's browser, which confirms first. */}
+                  <AddToHomeScreenButton app={app} />
                 </div>
 
                 {!canInstallToGrid && (
