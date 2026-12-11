@@ -94,7 +94,7 @@ export default function TopChartsSlider({
     ? activeFilter
     : options[0]?.id ?? "";
 
-  // Rank most-opened this week first; ties fall back to all-time opens, then
+  // Rank most-opened in the last 30 days first; ties fall back to all-time opens, then
   // the incoming order. "All" ranks the whole
   // catalog (most-trending overall), "New" shows the newest apps, otherwise
   // scope to the active category.

@@ -26,7 +26,7 @@ const COOLDOWN_PREFIX = "open:cooldown"; // per-ip+app dedup window
 const COOLDOWN_SECONDS = 600; // 10 minutes
 
 /** Trending ranks by opens over this many UTC days, today included. */
-export const TRENDING_WINDOW_DAYS = 7;
+export const TRENDING_WINDOW_DAYS = 30;
 // Day buckets outlive the window a little, so a late read never misses one.
 const DAILY_OPENS_TTL_SECONDS = (TRENDING_WINDOW_DAYS + 2) * 24 * 60 * 60;
 
