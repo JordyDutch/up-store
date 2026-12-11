@@ -144,7 +144,7 @@
     2
   ],
   "screenshots": 1,
-  "featured": true,
+  "featured": false,
   "tags": [
     "Universal Profile",
     "Authorize",
@@ -168,7 +168,7 @@
     2
   ],
   "screenshots": 1,
-  "featured": true,
+  "featured": false,
   "tags": [
     "Token Claimer",
     "Drops",
@@ -194,7 +194,7 @@
     2
   ],
   "screenshots": 1,
-  "featured": true,
+  "featured": false,
   "tags": [
     "LSP7",
     "LSP8",
@@ -334,7 +334,7 @@
     2
   ],
   "screenshots": 1,
-  "featured": true,
+  "featured": false,
   "tags": [
     "Airdrops",
     "Tokens",
@@ -711,6 +711,7 @@
   "screenshots": 1,
   "description": "Find the picture hidden in a number, mint it on LUKSO, and refine it from your Universal Profile. Each BurntPix is a generative portrait you can keep improving.",
   "tags": ["BurntPix", "Generative art", "Mint", "Refine", "LUKSO", "LSP8"],
+  "featured": true,
   "addedAt": "2026-10-01"
 },
 "gridlings": {
@@ -734,7 +735,7 @@
     "boss raid",
     "LSP8"
   ],
-  "featured": false,
+  "featured": true,
   "addedAt": "2026-12-11"
 },
 "gridotto": {
@@ -759,7 +760,7 @@
     "LSP7",
     "LSP8"
   ],
-  "featured": false,
+  "featured": true,
   "addedAt": "2026-12-11"
 },
 "luksopoll": {
@@ -827,7 +828,7 @@
     "charts",
     "upturn"
   ],
-  "featured": false,
+  "featured": true,
   "addedAt": "2026-12-11"
 },
 "nextofus": {
@@ -873,7 +874,7 @@
     "education",
     "LUKSO course"
   ],
-  "featured": false,
+  "featured": true,
   "addedAt": "2026-12-11"
 }
 }
