@@ -6,6 +6,7 @@ import { useUpProvider } from "@/app/components/providers/upProvider";
 import { App, AppWidget } from "@/data/appCatalog";
 import { getAddToGridUrl, getWidgetAddToGridUrl } from "@/lib/addToGrid";
 import { trackOpen } from "@/lib/trackOpen";
+import { openInNewTab } from "@/lib/openInNewTab";
 
 export type PrimaryActionKind = "open" | "install";
 
@@ -57,8 +58,9 @@ export function useAppLaunch(): UseAppLaunch {
     // Record the open before launching — every open path funnels through here,
     // and the store tab stays alive (new tab), so the signal reliably lands.
     trackOpen(app?.id);
-    // "_blank" so launching never replaces the store/grid iframe content.
-    window.open(url, "_blank", "noopener,noreferrer");
+    // New tab so launching never replaces the store/grid iframe content. Uses a
+    // real link click, not window.open, which mobile webviews treat as a popup.
+    openInNewTab(url);
   }, []);
 
   // Add-to-Grid works everywhere now. Inside the Grid we write LSP28TheGrid
@@ -77,7 +79,7 @@ export function useAppLaunch(): UseAppLaunch {
       const url = widget?.url ?? app?.app?.url;
       if (!url) return;
       const deepLink = widget ? getWidgetAddToGridUrl(widget) : getAddToGridUrl(app);
-      window.open(deepLink, "_blank", "noopener,noreferrer");
+      openInNewTab(deepLink);
     },
     [canInstallToGrid, install.handleInstall]
   );
